@@ -22,7 +22,7 @@
   border-radius: 2rem;
   margin-bottom: 1rem;
   animation: hintPulse 2s ease-in-out infinite;
-  box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+  box-shadow: 0 14px 25px rgba(33, 150, 243, 0.3);
 }
 
 .wall-calendar__hint-dot {
@@ -72,7 +72,7 @@
 
 /* ── 3D Page Flip Animation ── */
 .wall-calendar--flipping {
-  animation: pageFlip 0.6s ease-in-out;
+  animation: pageFlip 0.8s ease-in-out;
 }
 
 .wall-calendar--flipping[data-flip-direction="1"] {

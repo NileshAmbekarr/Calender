@@ -51,15 +51,15 @@ export default function WallCalendar() {
     setFlipDirection(direction);
     setIsFlipping(true);
 
-    // Swap content at animation midpoint (300ms into 600ms animation)
+    // Swap content at animation midpoint (400ms into 800ms animation)
     setTimeout(() => {
       navigateMonth(direction);
-    }, 280);
+    }, 380);
 
     // Remove flipping class after full animation
     setTimeout(() => {
       setIsFlipping(false);
-    }, 620);
+    }, 850);
   };
 
   // Set CSS custom properties for the current month theme

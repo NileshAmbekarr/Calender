@@ -23,8 +23,8 @@
   --hover-date: rgba(33, 150, 243, 0.06);
 
   --calendar-shadow:
-    8px 12px 40px rgba(0, 0, 0, 0.18),
-    4px 6px 20px rgba(0, 0, 0, 0.08),
+    80px 12px 80px rgba(0, 0, 0, 0.18),
+    4px 6px 40px rgba(0, 0, 0, 0.08),
     1px 2px 6px rgba(0, 0, 0, 0.04);
 
   --font-display: 'Outfit', system-ui, sans-serif;
