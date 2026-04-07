@@ -1,0 +1,284 @@
+.notes-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 230px;
+  max-width: 270px;
+  border-right: 1px solid var(--grid-border);
+  padding: 1.5rem 1.4rem 1rem;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* ── Lined paper effect ── */
+.notes-panel__lines {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 1.85rem,
+    var(--note-line) 1.85rem,
+    var(--note-line) calc(1.85rem + 1px)
+  );
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Left margin line (notebook feel) ── */
+.notes-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 2.2rem;
+  bottom: 0;
+  width: 1px;
+  background: rgba(220, 80, 80, 0.2);
+  z-index: 0;
+}
+
+/* ── Header ── */
+.notes-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.notes-panel__title {
+  font-family: var(--font-handwriting);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notes-panel__count {
+  background: var(--accent-primary);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 1rem;
+  min-width: 1.1rem;
+  text-align: center;
+  flex-shrink: 0;
+  font-family: var(--font-body);
+}
+
+/* ── Notes list ── */
+.notes-panel__list {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-right: 0.3rem;
+  padding-left: 0.8rem;
+  margin-bottom: 0.8rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--grid-border) transparent;
+}
+
+.notes-panel__list::-webkit-scrollbar {
+  width: 3px;
+}
+
+.notes-panel__list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.notes-panel__list::-webkit-scrollbar-thumb {
+  background: var(--grid-border);
+  border-radius: 2px;
+}
+
+.notes-panel__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0.5rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.notes-panel__empty-hint {
+  font-family: var(--font-handwriting);
+  font-size: 0.85rem;
+  opacity: 0.5;
+  font-style: italic;
+}
+
+/* ── Note item: transparent, handwritten feel ── */
+.notes-panel__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 0.2rem 0;
+  background: transparent;
+  position: relative;
+  animation: noteSlideIn 0.3s ease-out;
+  border-bottom: 1px dashed var(--note-line);
+}
+
+.notes-panel__item:last-child {
+  border-bottom: none;
+}
+
+.notes-panel__item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notes-panel__item-date {
+  font-family: var(--font-body);
+  font-size: 0.5rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.notes-panel__item-text {
+  font-family: var(--font-handwriting);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin: 0.1rem 0 0;
+  line-height: 1.85rem; /* align with ruled lines */
+  word-break: break-word;
+}
+
+.notes-panel__item-delete {
+  opacity: 0;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.2rem;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.notes-panel__item:hover .notes-panel__item-delete {
+  opacity: 0.5;
+}
+
+.notes-panel__item-delete:hover {
+  opacity: 1 !important;
+  color: #e53935;
+}
+
+/* ── Input form ── */
+.notes-panel__form {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-left: 0.8rem;
+}
+
+.notes-panel__input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--grid-border);
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+  transition: border-color 0.2s ease;
+}
+
+.notes-panel__input-wrapper:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.08);
+}
+
+.notes-panel__input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--text-primary);
+  padding: 0.3rem 0.4rem;
+  outline: none;
+  font-family: var(--font-handwriting);
+}
+
+.notes-panel__input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.notes-panel__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: none;
+  border-radius: 0.3rem;
+  background: var(--accent-primary);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.notes-panel__submit:hover:not(:disabled) {
+  background: var(--accent-dark);
+  transform: scale(1.05);
+}
+
+.notes-panel__submit:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+@keyframes noteSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Mobile: notes below grid ── */
+@media (max-width: 768px) {
+  .notes-panel {
+    max-width: 100%;
+    min-width: 0;
+    border-right: none;
+    border-top: 1px solid var(--grid-border);
+    max-height: 260px;
+    padding: 1rem;
+  }
+
+  .notes-panel::before {
+    display: none;
+  }
+
+  .notes-panel__list {
+    padding-left: 0;
+  }
+
+  .notes-panel__form {
+    padding-left: 0;
+  }
+}

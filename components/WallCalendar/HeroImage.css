@@ -1,0 +1,194 @@
+.hero-image {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.hero-image__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ── Real photo ── */
+.hero-image__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 1;
+}
+
+.hero-image__photo--loaded {
+  opacity: 1;
+}
+
+/* ── Dark overlay for text readability on photos ── */
+.hero-image__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.15) 60%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── Gradient fallback (when no image) ── */
+.hero-image__gradient-fallback {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-image__gradient-art {
+  position: absolute;
+  inset: 0;
+  animation: heroShimmer 8s ease-in-out infinite alternate;
+}
+
+.hero-image__shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-image__circle {
+  position: absolute;
+  border-radius: 50%;
+  animation: floatCircle 12s ease-in-out infinite;
+}
+
+.hero-image__circle--1 {
+  width: 350px;
+  height: 350px;
+  top: -100px;
+  right: -80px;
+  animation-delay: 0s;
+}
+
+.hero-image__circle--2 {
+  width: 250px;
+  height: 250px;
+  bottom: -60px;
+  left: -50px;
+  animation-delay: -4s;
+  animation-duration: 15s;
+}
+
+.hero-image__circle--3 {
+  width: 180px;
+  height: 180px;
+  top: 25%;
+  left: 35%;
+  animation-delay: -8s;
+  animation-duration: 18s;
+}
+
+/* ── Wave divider ── */
+.hero-image__wave {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  z-index: 3;
+}
+
+/* ── Month badge ── */
+.hero-image__badge {
+  position: absolute;
+  bottom: 40px;
+  right: 28px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 0.6rem;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 4;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  animation: badgeSlide 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-image__badge-year {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 400;
+  opacity: 0.9;
+  line-height: 1.2;
+}
+
+.hero-image__badge-month {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+
+/* ── Tagline ── */
+.hero-image__tagline {
+  position: absolute;
+  bottom: 55px;
+  left: 28px;
+  font-family: var(--font-handwriting);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  z-index: 4;
+  opacity: 0.7;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Animations ── */
+@keyframes heroShimmer {
+  0% { transform: scale(1) rotate(0deg); }
+  100% { transform: scale(1.05) rotate(1deg); }
+}
+
+@keyframes floatCircle {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(15px, -10px) scale(1.05); }
+  66% { transform: translate(-10px, 15px) scale(0.95); }
+}
+
+@keyframes badgeSlide {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .hero-image {
+    height: 200px;
+  }
+
+  .hero-image__badge {
+    right: 16px;
+    bottom: 30px;
+    padding: 0.5rem 0.9rem;
+  }
+
+  .hero-image__badge-year { font-size: 0.7rem; }
+  .hero-image__badge-month { font-size: 1.1rem; }
+
+  .hero-image__tagline {
+    left: 16px;
+    bottom: 40px;
+    font-size: 0.85rem;
+  }
+
+  .hero-image__wave {
+    height: 40px;
+  }
+}

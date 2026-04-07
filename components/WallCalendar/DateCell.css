@@ -1,0 +1,191 @@
+.date-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.2rem;
+  min-height: 2.8rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: var(--font-body);
+  gap: 2px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.date-cell:hover {
+  background: var(--hover-date);
+  transform: scale(1.08);
+}
+
+.date-cell:active {
+  transform: scale(0.95);
+}
+
+.date-cell__number {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1;
+  z-index: 1;
+}
+
+/* Other month */
+.date-cell--other-month {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.date-cell--other-month .date-cell__number {
+  color: var(--text-secondary);
+}
+
+/* Weekend */
+.date-cell--weekend .date-cell__number {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+/* Today */
+.date-cell--today {
+  position: relative;
+}
+
+.date-cell--today::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 2px solid var(--accent-primary);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.date-cell--today .date-cell__number {
+  font-weight: 700;
+}
+
+/* Range start */
+.date-cell--range-start {
+  position: relative;
+}
+
+.date-cell--range-start::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  width: 2.4rem;
+  height: 2.4rem;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  z-index: 0;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.date-cell--range-start .date-cell__number {
+  color: #fff;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.date-cell--range-start:hover {
+  transform: scale(1.12);
+}
+
+/* Range end */
+.date-cell--range-end {
+  position: relative;
+}
+
+.date-cell--range-end::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  width: 2.4rem;
+  height: 2.4rem;
+  background: var(--accent-dark);
+  border-radius: 50%;
+  z-index: 0;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.date-cell--range-end .date-cell__number {
+  color: #fff;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.date-cell--range-end:hover {
+  transform: scale(1.12);
+}
+
+/* In range */
+.date-cell--in-range {
+  background: var(--selection-range);
+  border-radius: 0;
+}
+
+.date-cell--in-range .date-cell__number {
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+/* Range edge rounding */
+.date-cell--range-start + .date-cell--in-range,
+.date-cell--range-start {
+  border-radius: 50% 0 0 50%;
+}
+
+.date-cell--range-end {
+  border-radius: 0 50% 50% 0;
+}
+
+/* Holiday indicator */
+.date-cell__holiday-dot {
+  font-size: 0.6rem;
+  line-height: 1;
+  z-index: 1;
+}
+
+/* Note indicator */
+.date-cell__note-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  z-index: 1;
+}
+
+.date-cell--has-notes .date-cell__note-dot {
+  animation: pulse 2s infinite;
+}
+
+@keyframes popIn {
+  0% {
+    transform: translate(-50%, -55%) scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -55%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}

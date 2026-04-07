@@ -1,0 +1,119 @@
+/* ══════════════════════════════════════════════════
+   Wall Calendar Design System
+   ══════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ── Light Theme (default) ── */
+:root {
+  --bg-page: #f0ede8;
+  --bg-primary: #f8f6f3;
+  --bg-secondary: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #6b6b8a;
+
+  --accent-primary: #2196F3;
+  --accent-dark: #1565C0;
+
+  --spiral-color: #3a3a3a;
+  --grid-border: #e8e5e0;
+  --note-line: #c8c4bb;
+
+  --selection-range: rgba(33, 150, 243, 0.12);
+  --hover-date: rgba(33, 150, 243, 0.06);
+
+  --calendar-shadow:
+    8px 12px 40px rgba(0, 0, 0, 0.18),
+    4px 6px 20px rgba(0, 0, 0, 0.08),
+    1px 2px 6px rgba(0, 0, 0, 0.04);
+
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-handwriting: 'Caveat', cursive;
+}
+
+/* ── Dark Theme ── */
+[data-theme='dark'] {
+  --bg-page: #0f0f1a;
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16162a;
+  --text-primary: #e8e6f0;
+  --text-secondary: #8888aa;
+
+  --spiral-color: #888;
+  --grid-border: #2a2a44;
+  --note-line: #2a2a44;
+
+  --selection-range: rgba(33, 150, 243, 0.15);
+  --hover-date: rgba(33, 150, 243, 0.08);
+
+  --calendar-shadow:
+    8px 12px 50px rgba(0, 0, 0, 0.5),
+    4px 6px 25px rgba(0, 0, 0, 0.35),
+    1px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--grid-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ── Selection ── */
+::selection {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+/* ── Focus visible ── */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ── Accessibility: reduce motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
